@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.dat
+*.bin
+*.vdf
+*.ini
+*.log
+*.bak
+*.tmp
+.venv/
+.ai/
+.env*
+IsaacSaveBackups/
