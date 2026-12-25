@@ -1,4 +1,4 @@
-"""Local JSON CLI for the OpenCode skill. Writes require a fresh preview token."""
+"""Local JSON CLI for Isaac Save Recovery. Writes require a fresh preview token."""
 import argparse
 import hashlib
 import json

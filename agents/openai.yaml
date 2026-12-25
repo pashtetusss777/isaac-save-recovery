@@ -1,0 +1,4 @@
+interface:
+  display_name: "Isaac Save Recovery"
+  short_description: "Check Isaac saves against local Steam achievements"
+  default_prompt: "Use $isaac-save-recovery to let me choose an Isaac save and preview missing marks and challenges. Make no changes."

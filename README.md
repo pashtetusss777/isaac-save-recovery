@@ -7,15 +7,17 @@
 [![Tests](https://github.com/pashtetusss777/isaac-save-recovery/actions/workflows/tests.yml/badge.svg)](https://github.com/pashtetusss777/isaac-save-recovery/actions/workflows/tests.yml)
 ![Windows](https://img.shields.io/badge/Windows-Steam-2563eb?style=flat-square)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3670a0?style=flat-square)
-[![OpenCode](https://img.shields.io/badge/OpenCode-Skill-262626?style=flat-square)](https://opencode.ai/docs/skills/)
+[![Agent Skills](https://img.shields.io/badge/Agent_Skills-SKILL.md-262626?style=flat-square)](https://agentskills.io/)
 
 **Repentance · Repentance+ · REPENTOGON**
+
+Codex · Claude Code · Antigravity · OpenCode · Cursor · Gemini CLI · GitHub Copilot
 
 [Установка](#установка) · [Первый запуск](#первый-запуск) · [Откат](#откат) · [English guide](USAGE.md) · [Сообщить об ошибке](https://github.com/pashtetusss777/isaac-save-recovery/issues)
 
 </div>
 
-В Steam открыт **Cry Baby**, а на листке Исаака пропала метка Мега Сатаны? Скилл сравнит достижения с выбранным сохранением и покажет, какие победы можно подтвердить. Выбор слота, сложности и подтверждение проходят прямо в чате OpenCode.
+В Steam открыт **Cry Baby**, а на листке Исаака пропала метка Мега Сатаны? Скилл сравнит достижения с выбранным сохранением и покажет, какие победы можно подтвердить. Выбор слота, сложности и подтверждение проходят прямо в чате твоего агента.
 
 | Что проверяем | Что можно вернуть |
 | :--- | :--- |
@@ -28,38 +30,65 @@
 
 ## Установка
 
-Понадобятся Windows, Steam, [OpenCode](https://opencode.ai/), [Python 3.10+](https://www.python.org/downloads/windows/) и [Git](https://git-scm.com/download/win). Дополнительные библиотеки Python не нужны.
+Понадобятся Windows, Steam, [Python 3.10+](https://www.python.org/downloads/windows/) и локальный агент с доступом к терминалу. Запускай его на компьютере с игрой: удалённая среда без доступа к файлам Windows не увидит сохранения.
 
-Скопируй команду в **PowerShell**:
+С [Git](https://git-scm.com/download/win) выполни в **PowerShell**:
 
 ```powershell
-git clone https://github.com/pashtetusss777/isaac-save-recovery.git "$HOME\.config\opencode\skills\isaac-save-recovery"
+git clone https://github.com/pashtetusss777/isaac-save-recovery.git "$HOME\isaac-save-recovery"
+python -B "$HOME\isaac-save-recovery\install.py" all
 ```
+
+`all` устанавливает скилл для всех перечисленных клиентов. Чтобы выбрать конкретные папки, замени `all` на нужные имена, например `codex claude antigravity`. Самих агентов установщик не скачивает. Настройки и сохранения остаются без изменений.
+
+| Агент | Параметр установки | Как вызвать в чате |
+| --- | --- | --- |
+| [Codex CLI / IDE](https://developers.openai.com/codex/build-skills/) | `codex` | `$isaac-save-recovery` или меню `/skills` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `claude` | `/isaac-save-recovery` |
+| [Google Antigravity](https://antigravity.google/docs/skills/) | `antigravity` | `/isaac-save-recovery` в App и CLI; в IDE упомяни скилл по имени |
+| [OpenCode](https://opencode.ai/docs/skills/) | `opencode` | `@isaac-save-recovery` |
+| [Cursor](https://cursor.com/docs/context/skills) | `cursor` | Попроси использовать `isaac-save-recovery` |
+| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `gemini` | `/skills list`, затем запрос по имени |
+| [GitHub Copilot](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) | `copilot` | Попроси локального агента использовать `isaac-save-recovery` |
 
 <details>
 <summary><b>Установить без Git</b></summary>
 
-1. [Скачай ZIP](https://github.com/pashtetusss777/isaac-save-recovery/archive/refs/heads/main.zip).
-2. Нажми `Win + R`, введи `%USERPROFILE%\.config\opencode\skills` и открой папку. Создай её, если она отсутствует.
-3. Распакуй туда папку проекта и переименуй её в `isaac-save-recovery`.
-4. Проверь путь: `isaac-save-recovery\SKILL.md`. Рядом с ним должна лежать папка `scripts`.
+1. [Скачай ZIP](https://github.com/pashtetusss777/isaac-save-recovery/archive/refs/heads/main.zip) и распакуй его.
+2. Открой PowerShell в папке с `install.py`.
+3. Выполни `python -B install.py all`. Если команда `python` недоступна, попробуй `py -3 -B install.py all`.
 
 </details>
 
-Если скилл пока не появился в OpenCode, введи `/reload`.
+<details>
+<summary><b>Куда устанавливается скилл и как подключить другой агент</b></summary>
+
+| Папка в профиле Windows | Кто её читает |
+| --- | --- |
+| `~/.agents/skills/isaac-save-recovery/` | Codex, OpenCode, Cursor, Gemini CLI, Copilot, Antigravity App и CLI |
+| `~/.claude/skills/isaac-save-recovery/` | Claude Code |
+| `~/.gemini/config/skills/isaac-save-recovery/` | Antigravity App, CLI и отдельная IDE |
+
+Клиенты с общей папкой увидят одну и ту же установку. Для другого клиента с поддержкой [Agent Skills](https://agentskills.io/specification) скопируй `SKILL.md`, `scripts/` и `agents/` в его папку навыков под именем `isaac-save-recovery`. В старых версиях Antigravity IDE может использоваться `~/.gemini/antigravity/skills/`.
+
+Если ты уже установил предыдущую версию в папку OpenCode, обнови и её: `git -C "$HOME\.config\opencode\skills\isaac-save-recovery" pull --ff-only`. Эта папка имеет приоритет над общей.
+
+</details>
+
+Открой новый чат. В OpenCode можно также ввести `/reload`.
 
 ## Первый запуск
 
-Закрой игру и дождись завершения синхронизации Steam. Для первой проверки отправь в OpenCode:
+Закрой игру и дождись завершения синхронизации Steam. Вызови скилл из таблицы выше или напиши в чат:
 
 ```text
-@isaac-save-recovery Проверь мои сохранения. Только покажи, чего не хватает.
+Используй isaac-save-recovery. Проверь мои сохранения и покажи, чего не хватает. Ничего не меняй.
 ```
 
-Когда будешь готов восстановить прогресс, выбери агента **Build** и отправь:
+Когда будешь готов, выбери режим с разрешением на запись (в OpenCode — **Build**) и отправь:
 
 ```text
-@isaac-save-recovery Восстанови пропущенные метки и пройденные челленджи.
+Используй isaac-save-recovery. Восстанови пропущенные метки и пройденные челленджи.
 ```
 
 1. **Выбери сейв.** Сверь версию игры, номер слота и число меток. Если на компьютере несколько профилей Steam, сначала выбери свой.
@@ -97,7 +126,7 @@ Repentance+  /  Слот 2  /  Локальное сохранение
 Резервные копии лежат в `%USERPROFILE%\IsaacSaveBackups\<ID>\`. Чтобы вернуть исходное состояние, укажи ID из отчёта:
 
 ```text
-@isaac-save-recovery Откати восстановление по ID копии: <ID>
+Используй isaac-save-recovery. Откати восстановление по ID копии: <ID>
 ```
 
 Выбери тот же слот и способ выбора файла. Если после восстановления игра уже перезаписала сейв, автоматический откат остановится, чтобы сохранить новый прогресс. Исходные копии останутся в папке.
@@ -127,6 +156,8 @@ flowchart LR
 | Файл | Назначение |
 | --- | --- |
 | [`SKILL.md`](SKILL.md) | Диалог с игроком и правила подтверждения |
+| [`install.py`](install.py) | Установка и обновление скилла в папках агентов |
+| [`agents/openai.yaml`](agents/openai.yaml) | Название, описание и пример запроса в Codex |
 | [`scripts/steam.py`](scripts/steam.py) | Профили Steam, кэш достижений и поиск слотов |
 | [`scripts/rewards.py`](scripts/rewards.py) | Соответствие наград, меток и испытаний |
 | [`scripts/isaac.py`](scripts/isaac.py) | Чтение сейва, расчёт изменений и контрольной суммы |
@@ -141,8 +172,11 @@ python -B -m unittest discover -s tests -v
 Обновление при установке через Git:
 
 ```powershell
-git -C "$HOME\.config\opencode\skills\isaac-save-recovery" pull --ff-only
+git -C "$HOME\isaac-save-recovery" pull --ff-only
+python -B "$HOME\isaac-save-recovery\install.py" all
 ```
+
+Для выборочной установки повтори исходный список агентов вместо `all`. Установщик остановится, если найдёт изменённую вручную или чужую копию. Копию из `git clone` обновляй через `git pull --ff-only` в её папке.
 
 </details>
 
